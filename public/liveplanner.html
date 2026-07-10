@@ -40,6 +40,8 @@ button{
 <label>日程</label>
 <input id="date" type="date">
 
+<label>日程</label>
+<input id="date" type="date">
 <label>予算(円)</label>
 <input id="budget">
 
@@ -64,7 +66,7 @@ async function generatePlan(){
             artist,
             venue,
             departure,
-            budget
+            budget,
             date: document.getElementById("date").value
         })
     });
@@ -75,9 +77,29 @@ async function generatePlan(){
         <h2>${data.artist}</h2>
         <p><strong>移動手段:</strong> ${data.transport}</p>
         <p><strong>ホテル:</strong> ${data.hotel}</p>
-        <h3>スケジュール</h3>
+        
     `;
-
+html += `
+    <h3>天気予報</h3>
+    <p>${data.weather.forecast}</p>
+    <p><strong>服装:</strong> ${data.weather.clothing}</p>
+    <h3>周辺の飲食店</h3>
+`;
+data.nearby.restaurants.forEach(item => {
+    html += `<p>${item}</p>`;
+});
+html += `<h3>観光スポット</h3>`;
+data.nearby.spots.forEach(item => {
+    html += `<p>${item}</p>`;
+});
+html += `
+    <h3>予算内訳</h3>
+    <p><strong>交通費:</strong> ${data.budget_breakdown.transport}</p>
+    <p><strong>ホテル:</strong> ${data.budget_breakdown.hotel}</p>
+    <p><strong>食費:</strong> ${data.budget_breakdown.food}</p>
+    <p><strong>合計:</strong> ${data.budget_breakdown.total}</p>
+    <h3>スケジュール</h3>
+`;
     data.schedule.forEach(item=>{
         html += `
             <p>

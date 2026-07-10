@@ -24,33 +24,42 @@ app.get('/liveplanner.html', (req, res) => {
 
 app.post('/api/', async (req, res) => {
   try {
-    const { artist, venue, departure, budget } = req.body;
+    const { artist, venue, departure, budget, date } = req.body;
 
     const prompt = `
 以下のJSON形式のみで回答してください。
-
 {
-  "artist":"",
-  "transport":"",
-  "hotel":"",
-  "schedule":[
-    {
-      "time":"",
-      "plan":""
-    }
-  ]
+  "artist": "",
+  "venue": "",
+  "transport": "",
+  "hotel": "",
+  "weather": {
+    "forecast": "",
+    "clothing": "",
+    "items": []
+  },
+  "nearby": {
+    "restaurants": [],
+    "spots": []
+  },
+  "schedule": [
+    { "time": "", "plan": "" }
+  ],
+  "budget_breakdown": {
+    "transport": "",
+    "hotel": "",
+    "food": "",
+    "total": ""
+  }
 }
 
 推し: ${artist}
 ライブ会場: ${venue}
+日程: ${date}
 出発地: ${departure}
 予算: ${budget}円
-
 ライブ遠征プランを作成してください。
 `;
-
-    const response = await openai.chat.completions.create({
-      model: "gpt-4.1-mini",
       messages: [
         {
           role: "user",
