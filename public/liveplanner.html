@@ -37,6 +37,9 @@ button{
 <label>出発地</label>
 <input id="departure">
 
+<label>日程</label>
+<input id="date" type="date">
+
 <label>予算(円)</label>
 <input id="budget">
 
@@ -62,6 +65,7 @@ async function generatePlan(){
             venue,
             departure,
             budget
+            date: document.getElementById("date").value
         })
     });
 
