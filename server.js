@@ -60,6 +60,8 @@ app.post('/api/', async (req, res) => {
 予算: ${budget}円
 ライブ遠征プランを作成してください。
 `;
+const response = await openai.chat.completions.create({
+      model: "gpt-4.1-mini",
       messages: [
         {
           role: "user",
